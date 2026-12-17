@@ -1,0 +1,265 @@
+{
+  "info": {
+    "name": "Nirmaanly API \u00b7 React websites",
+    "description": "Set NIRMAANLY_API_KEY in a private environment. The collection starts with free requests. Run generation and edits individually. Use a new requestId per new operation, retaining it on retries.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{NIRMAANLY_API_KEY}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "jobId",
+      "value": ""
+    },
+    {
+      "key": "projectId",
+      "value": ""
+    },
+    {
+      "key": "requestId",
+      "value": ""
+    },
+    {
+      "key": "editId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Engines",
+      "request": {
+        "method": "GET",
+        "url": "https://www.nirmaanly.com/api/v1/engines",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Balance",
+      "request": {
+        "method": "GET",
+        "url": "https://www.nirmaanly.com/api/v1/balance",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Usage",
+      "request": {
+        "method": "GET",
+        "url": "https://www.nirmaanly.com/api/v1/usage",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Estimates",
+      "request": {
+        "method": "POST",
+        "url": "https://www.nirmaanly.com/api/v1/estimates",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Build a bilingual bakery website in Bhopal\",\n  \"language\": \"en\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Paid \u00b7 set requestId \u00b7 Generate",
+      "request": {
+        "method": "POST",
+        "url": "https://www.nirmaanly.com/api/v1/projects/generate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{requestId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Build a bilingual bakery website in Bhopal\",\n  \"language\": \"en\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(202));",
+              "if(pm.response.code===202) pm.collectionVariables.set(\"jobId\",pm.response.json().job_id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Paid \u00b7 set editId \u00b7 Edit",
+      "request": {
+        "method": "POST",
+        "url": "https://www.nirmaanly.com/api/v1/projects/{{projectId}}/edit",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{editId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Add a seasonal cake menu\",\n  \"language\": \"en\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(202));",
+              "if(pm.response.code===202) pm.collectionVariables.set(\"jobId\",pm.response.json().job_id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Preview",
+      "request": {
+        "method": "GET",
+        "url": "https://www.nirmaanly.com/api/v1/projects/{{projectId}}/preview",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Export",
+      "request": {
+        "method": "GET",
+        "url": "https://www.nirmaanly.com/api/v1/projects/{{projectId}}/export",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "request": {
+        "method": "GET",
+        "url": "https://www.nirmaanly.com/api/v1/projects/{{projectId}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Jobs",
+      "request": {
+        "method": "GET",
+        "url": "https://www.nirmaanly.com/api/v1/jobs/{{jobId}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP status\", () => pm.response.to.have.status(200));",
+              "if(pm.response.code===200 && pm.response.json().project_id) pm.collectionVariables.set(\"projectId\",pm.response.json().project_id);"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
