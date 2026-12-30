@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/banner-dark.svg">
+  <img src="docs/img/banner-light.svg" alt="Nirmaanly API Examples. Turn a prompt into a React project from Node.js or Python." width="100%">
+</picture>
+
 # Nirmaanly API examples
 
 Turn a prompt into a React project from Node.js or Python. Both samples start with a free credit estimate.
@@ -31,3 +36,7 @@ To spend credits, set `NIRMAANLY_BUILD_ID` to a unique UUID and run one example 
 Import [postman.json](postman.json) and set the key in a private environment. Start with Engines and Estimates. For a paid build set requestId to a UUID, run Generate, then Jobs until succeeded. Use Export to download the ZIP. For a paid edit use a fresh editId. Never share an environment containing credentials.
 
 The [OpenAPI definition](nirmaanly-openapi.json) lists all ten REST endpoints. For webhook signature verification see the [reference](https://www.nirmaanly.com/docs/api).
+
+---
+
+If these examples help you, please give this repo a star. It helps other people find it.

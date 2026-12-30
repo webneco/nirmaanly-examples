@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="Nirmaanly API Examples. Turn a prompt into a React project from Node.js or Python" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, 'Nirmala UI', sans-serif">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f0c1f"/><stop offset="1" stop-color="#261c44"/></linearGradient></defs>
+<rect x="0" y="0" width="1280" height="360" rx="22" fill="url(#g)" />
+<g transform="translate(60 50) scale(0.59)"><rect x="0" y="0" width="440" height="440" rx="52" fill="#2b204a" />
+<rect x="48" y="62" width="250" height="200" rx="18" fill="#e8e7ea" /><path d="M48 106 v-26 a18 18 0 0 1 18 -18 h214 a18 18 0 0 1 18 18 v26 z" fill="#67549f" stroke="#67549f" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /><circle cx="74" cy="84" r="7" fill="#e8e7ea" /><circle cx="98" cy="84" r="7" fill="#e8e7ea" /><circle cx="122" cy="84" r="7" fill="#e8e7ea" /><path d="M82 142 l30 28 l-30 28 M132 200 h56" fill="none" stroke="#a78bfa" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /><rect x="150" y="178" width="256" height="212" rx="24" fill="#2b204a" /><rect x="160" y="188" width="236" height="190" rx="18" fill="#e8e7ea" /><path d="M160 232 v-26 a18 18 0 0 1 18 -18 h200 a18 18 0 0 1 18 18 v26 z" fill="#a78bfa" stroke="#a78bfa" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /><circle cx="186" cy="210" r="7" fill="#e8e7ea" /><circle cx="210" cy="210" r="7" fill="#e8e7ea" /><circle cx="234" cy="210" r="7" fill="#e8e7ea" /><rect x="182" y="250" width="192" height="44" rx="8" fill="#7c5ce0" /><rect x="182" y="308" width="56" height="48" rx="8" fill="#67549f" /><rect x="250" y="308" width="56" height="48" rx="8" fill="#67549f" /><rect x="318" y="308" width="56" height="48" rx="8" fill="#67549f" />
+</g>
+<rect x="372" y="82" width="64" height="7" rx="3.5" fill="#a78bfa" />
+<text x="372" y="163" font-size="60" font-weight="700" fill="#f4f7fb">Nirmaanly API Examples</text>
+<text x="372" y="223" font-size="31" fill="#cfd3ea">Turn a prompt into a React</text>
+<text x="372" y="264" font-size="31" fill="#cfd3ea">project from Node.js or Python</text>
+</svg>
